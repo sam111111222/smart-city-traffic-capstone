@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Traffic model monitoring</title>
+<style>
+ body { font-family: Segoe UI, Arial, sans-serif; margin: 32px; color: #1d1d1d; }
+ h1 { margin-bottom: 4px; } .muted { color: #666; }
+ .cards { display: flex; gap: 16px; margin: 20px 0; }
+ .card { border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; min-width: 200px; }
+ .card .value { font-size: 22px; font-weight: 700; }
+ table { border-collapse: collapse; width: 100%; font-size: 14px; }
+ th, td { border-bottom: 1px solid #e5e5e5; padding: 8px 10px; text-align: left; }
+ th { background: #f6f6f6; }
+ .badge { color: white; padding: 3px 8px; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+</style></head><body>
+<h1>Traffic volume model - monitoring dashboard</h1>
+<p class="muted">Model: RandomForest v2 (baseline MAE 218) &middot; Generated 2026-11-30 19:49
+ &middot; Reference: training data before 2018 (same calendar month)</p>
+<div class="cards">
+ <div class="card"><div class="muted">Live 2018 batches</div>
+  <div class="value" style="color:#c62828">ALERT</div></div>
+ <div class="card"><div class="muted">Including simulated incidents</div>
+  <div class="value" style="color:#c62828">ALERT</div></div>
+ <div class="card"><div class="muted">Batches with ALERT</div>
+  <div class="value">7 of 11</div></div>
+</div>
+<table><tr><th>Batch</th><th>Scenario</th><th>Rows</th><th>MAE</th><th>MAE vs baseline</th>
+<th>PSI temp</th><th>PSI clouds (info only)</th><th>PSI traffic</th><th>Status</th><th>Details</th></tr>
+<tr><td>2018-01</td><td>Live data</td><td>742</td><td>304</td><td>1.39x</td><td>0.043</td><td>1.327</td><td>0.018</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>prediction error 1.39x baseline</td></tr><tr><td>2018-02</td><td>Live data</td><td>672</td><td>246</td><td>1.13x</td><td>0.130</td><td>0.493</td><td>0.010</td><td><span class='badge' style='background:#2e7d32'>PASS / Normal</span></td><td>All checks within thresholds</td></tr><tr><td>2018-03</td><td>Live data</td><td>733</td><td>220</td><td>1.01x</td><td>0.535</td><td>0.026</td><td>0.029</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>temp_c drift (PSI 0.53)</td></tr><tr><td>2018-04</td><td>Live data</td><td>720</td><td>314</td><td>1.44x</td><td>0.578</td><td>0.200</td><td>0.023</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>prediction error 1.44x baseline; temp_c drift (PSI 0.58)</td></tr><tr><td>2018-05</td><td>Live data</td><td>743</td><td>179</td><td>0.82x</td><td>0.536</td><td>0.166</td><td>0.006</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>temp_c drift (PSI 0.54)</td></tr><tr><td>2018-06</td><td>Live data</td><td>719</td><td>158</td><td>0.72x</td><td>0.259</td><td>1.861</td><td>0.003</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>temp_c drift (PSI 0.26)</td></tr><tr><td>2018-07</td><td>Live data</td><td>744</td><td>200</td><td>0.91x</td><td>0.022</td><td>0.629</td><td>0.031</td><td><span class='badge' style='background:#2e7d32'>PASS / Normal</span></td><td>All checks within thresholds</td></tr><tr><td>2018-08</td><td>Live data</td><td>740</td><td>169</td><td>0.78x</td><td>0.142</td><td>1.314</td><td>0.032</td><td><span class='badge' style='background:#2e7d32'>PASS / Normal</span></td><td>All checks within thresholds</td></tr><tr><td>2018-09</td><td>Live data</td><td>720</td><td>179</td><td>0.82x</td><td>0.105</td><td>0.389</td><td>0.021</td><td><span class='badge' style='background:#2e7d32'>PASS / Normal</span></td><td>All checks within thresholds</td></tr><tr><td>2018-09 (simulated)</td><td>Sensor fault: temperature +15 C</td><td>720</td><td>193</td><td>0.89x</td><td>4.792</td><td>0.389</td><td>0.021</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>temp_c drift (PSI 4.79)</td></tr><tr><td>2018-09 (simulated)</td><td>Roadworks: traffic -35%</td><td>720</td><td>1164</td><td>5.33x</td><td>0.105</td><td>0.389</td><td>2.743</td><td><span class='badge' style='background:#c62828'>ALERT / Requires investigation</span></td><td>prediction error 5.33x baseline; traffic_volume drift (PSI 2.74)</td></tr></table>
+<p class="muted">Rules: ALERT if MAE &gt; 1.3x baseline, or any feature PSI &gt; 0.25
+ (PSI &lt; 0.1 stable, 0.1-0.25 moderate, &gt; 0.25 significant drift).
+ Cloud-cover PSI is shown for information only: the column uses a few fixed codes whose usage changed
+ between years, so it is not reliable for alerting.</p>
+</body></html>

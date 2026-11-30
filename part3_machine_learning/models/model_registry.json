@@ -1,0 +1,127 @@
+[
+  {
+    "model_name": "traffic_volume_regressor",
+    "version": 1,
+    "algorithm": "LinearRegression",
+    "trained_at": "2026-11-30T13:03:07",
+    "model_path": "models\\traffic_volume_regressor__LinearRegression.joblib",
+    "params": {},
+    "metrics": {
+      "MAE": 537.9261,
+      "RMSE": 695.8764,
+      "R2": 0.8758
+    },
+    "mlflow_run_id": "dae710fe98fd4c66b432a6733daa03bd",
+    "stage": "candidate",
+    "notes": ""
+  },
+  {
+    "model_name": "traffic_volume_regressor",
+    "version": 2,
+    "algorithm": "RandomForest",
+    "trained_at": "2026-11-30T13:03:19",
+    "model_path": "models\\traffic_volume_regressor__RandomForest.joblib",
+    "params": {
+      "n_estimators": "100",
+      "max_depth": "14",
+      "min_samples_leaf": "5"
+    },
+    "metrics": {
+      "MAE": 218.3976,
+      "RMSE": 374.4458,
+      "R2": 0.964
+    },
+    "mlflow_run_id": "6abd1525ab8442ea9c84c2cbbc2155fe",
+    "stage": "production",
+    "notes": ""
+  },
+  {
+    "model_name": "traffic_volume_regressor",
+    "version": 3,
+    "algorithm": "HistGradientBoosting",
+    "trained_at": "2026-11-30T13:03:36",
+    "model_path": "models\\traffic_volume_regressor__HistGradientBoosting.joblib",
+    "params": {
+      "max_iter": "400",
+      "learning_rate": "0.08",
+      "max_leaf_nodes": "48"
+    },
+    "metrics": {
+      "MAE": 222.4024,
+      "RMSE": 372.0336,
+      "R2": 0.9645
+    },
+    "mlflow_run_id": "ac8ff454c2dd4916a86d7e8d60a41857",
+    "stage": "candidate",
+    "notes": ""
+  },
+  {
+    "model_name": "high_risk_classifier",
+    "version": 1,
+    "algorithm": "LogisticRegression",
+    "trained_at": "2026-11-30T13:03:45",
+    "model_path": "models\\high_risk_classifier__LogisticRegression.joblib",
+    "params": {
+      "class_weight": "balanced",
+      "max_iter": "2000"
+    },
+    "metrics": {
+      "accuracy": 0.974,
+      "precision": 0.7629,
+      "recall": 0.9926,
+      "f1": 0.8627,
+      "roc_auc": 0.9963
+    },
+    "mlflow_run_id": "fada0461938149c381b79f1e55ba4155",
+    "stage": "candidate",
+    "notes": "Trained on a PROXY accident-risk label, not real accidents"
+  },
+  {
+    "model_name": "high_risk_classifier",
+    "version": 2,
+    "algorithm": "RandomForest",
+    "trained_at": "2026-11-30T13:03:57",
+    "model_path": "models\\high_risk_classifier__RandomForest.joblib",
+    "params": {
+      "n_estimators": "200",
+      "max_depth": "14",
+      "min_samples_leaf": "3",
+      "class_weight": "balanced"
+    },
+    "metrics": {
+      "accuracy": 0.9839,
+      "precision": 0.8399,
+      "recall": 0.9944,
+      "f1": 0.9106,
+      "roc_auc": 0.9969
+    },
+    "mlflow_run_id": "0975cd2d5d5540baabf20f367d0cca77",
+    "stage": "production",
+    "notes": "Trained on a PROXY accident-risk label, not real accidents"
+  },
+  {
+    "model_name": "traffic_volume_regressor",
+    "version": 4,
+    "algorithm": "NeuralNetworkMLP",
+    "trained_at": "2026-11-30T13:04:42",
+    "model_path": "models\\traffic_volume_regressor__NeuralNetworkMLP.joblib",
+    "params": {
+      "hidden_layer_sizes": "(64, 32)",
+      "activation": "relu",
+      "alpha": "0.0001",
+      "learning_rate_init": "0.001",
+      "max_iter": "300",
+      "early_stopping": "True",
+      "validation_fraction": "0.1",
+      "n_iter_no_change": "15"
+    },
+    "metrics": {
+      "MAE": 250.9872,
+      "RMSE": 400.0687,
+      "R2": 0.9589
+    },
+    "mlflow_run_id": "48c8a16365b74e2c9392cc78f84edd9f",
+    "stage": "candidate",
+    "notes": "Feed-forward neural network (64-32)"
+  }
+]

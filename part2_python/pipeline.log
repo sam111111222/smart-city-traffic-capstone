@@ -1,0 +1,36 @@
+2026-11-28 20:49:37 | INFO     | pipeline | === Traffic pipeline started ===
+2026-11-28 20:49:37 | INFO     | pipeline | Loading raw data from C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\data\raw\Metro_Interstate_Traffic_Volume.csv
+2026-11-28 20:49:37 | INFO     | pipeline | Raw data loaded successfully: 48204 rows, 9 columns
+2026-11-28 20:49:37 | INFO     | pipeline | Schema validated: all 9 expected columns present
+2026-11-28 20:49:37 | INFO     | pipeline | Checked 'holiday': all values already consistent
+2026-11-28 20:49:37 | INFO     | pipeline | Checked 'weather_main': all values already consistent
+2026-11-28 20:49:37 | WARNING  | pipeline | Standardised 1730 value(s) in 'weather_description' (reason: inconsistent case, spacing or missing text)
+2026-11-28 20:49:37 | INFO     | pipeline | Categorical values: 11 weather types, 37 weather descriptions
+2026-11-28 20:49:37 | INFO     | pipeline | Parsed date_time for all rows
+2026-11-28 20:49:37 | INFO     | pipeline | Date range: 2012-10-02 09:00:00 to 2018-09-30 23:00:00
+2026-11-28 20:49:37 | INFO     | pipeline | Numeric columns validated: no missing or negative traffic_volume
+2026-11-28 20:49:37 | WARNING  | pipeline | Dropped 17 exact duplicate row(s) (reason: identical in every column)
+2026-11-28 20:49:37 | WARNING  | pipeline | Dropped 7612 row(s) sharing a timestamp with another row across 5430 hour(s) (reason: several weather records for the same hour; kept the first)
+2026-11-28 20:49:37 | WARNING  | pipeline | Imputed 10 value(s) in 'temp' with the monthly median (reason: temperature outside plausible range 220.0-330.0 K (e.g. 0 K sensor error))
+2026-11-28 20:49:37 | WARNING  | pipeline | Imputed 1 value(s) in 'rain_1h' with the monthly median (reason: rainfall outside plausible range 0-300.0 mm per hour)
+2026-11-28 20:49:37 | INFO     | pipeline | Checked 'snow_1h': no impossible values found
+2026-11-28 20:49:37 | INFO     | pipeline | Checked 'clouds_all': all values within 0-100
+2026-11-28 20:49:37 | INFO     | pipeline | Found 46 hour(s) with traffic_volume below 100 (kept; likely closures or sensor outages)
+2026-11-28 20:49:37 | INFO     | pipeline | Cleaning finished: 48204 rows in, 40575 rows out (7629 removed)
+2026-11-28 20:49:37 | INFO     | pipeline | Saved 40575 rows, 9 columns to C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\data\processed\traffic_clean.csv
+2026-11-28 20:49:37 | INFO     | feature_engineering | Feature engineering started: dataset shape before = 40575 rows x 9 columns
+2026-11-28 20:49:37 | INFO     | feature_engineering | Added time features: hour, day_of_week, day_name, month, year, is_weekend, is_holiday, is_rush_hour
+2026-11-28 20:49:37 | INFO     | feature_engineering | Added cyclical encodings: hour, day_of_week and month (sin/cos)
+2026-11-28 20:49:37 | INFO     | feature_engineering | Added weather features: temp_c, 11 weather_* columns, has_rain, has_snow, is_precipitation, is_low_visibility, is_freezing
+2026-11-28 20:49:37 | INFO     | feature_engineering | Added scaled features: temp_c_scaled (z-score), clouds_scaled (min-max), rain_log_scaled (log + min-max)
+2026-11-28 20:49:37 | INFO     | feature_engineering | Added congestion target: congestion_level counts {'Low': 10144, 'Moderate': 10137, 'High': 10142, 'Very High': 10152}; is_congested (> 5500 vehicles) = 6107 hours
+2026-11-28 20:49:37 | INFO     | feature_engineering | Feature engineering finished: dataset shape after = 40575 rows x 46 columns
+2026-11-28 20:49:38 | INFO     | pipeline | Saved 40575 rows, 46 columns to C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\data\processed\traffic_features.csv
+2026-11-28 20:49:38 | INFO     | visualizations | Creating figures in C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\figures
+2026-11-28 20:49:38 | INFO     | visualizations | Saved figure: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\figures\fig1_hourly_weekday_vs_weekend.png
+2026-11-28 20:49:38 | INFO     | visualizations | Saved figure: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\figures\fig2_traffic_distribution.png
+2026-11-28 20:49:38 | INFO     | visualizations | Saved figure: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\figures\fig3_traffic_by_weather.png
+2026-11-28 20:49:39 | INFO     | visualizations | Saved figure: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\figures\fig4_traffic_by_temperature.png
+2026-11-28 20:49:39 | INFO     | visualizations | Saved figure: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\Capstone Part 2\figures\fig5_congestion_heatmap.png
+2026-11-28 20:49:39 | INFO     | visualizations | Figures finished: 5 of 5 saved
+2026-11-28 20:49:39 | INFO     | pipeline | === Traffic pipeline finished successfully ===

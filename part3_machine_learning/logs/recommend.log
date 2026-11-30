@@ -1,0 +1,4 @@
+2026-11-30 19:13:22 | INFO     | recommend | Recommendation requested with arguments: {'day': 'weekday', 'weather': 'Rain', 'month': 6, 'earliest': 13, 'latest': 19, 'window': 1, 'holiday': False}
+2026-11-30 19:13:38 | INFO     | data_prep | Loaded prepared dataset: 40575 rows, 49 columns
+2026-11-30 19:13:38 | INFO     | recommender | Recommender loaded production model 'RandomForest' and 40575 historical hours
+2026-11-30 19:13:38 | INFO     | recommend | Recommendation returned: start 19:00, 1-hour window

@@ -1,0 +1,6 @@
+conditions,outcome,support,confidence,lift,n_hours,plain_language
+Day=Weekday AND Temp=Cold AND Time=Morning (6-9),Congestion=Severe,0.0232,0.9199,3.6803,942,"On a weekday when it is cold in the morning (06:00-09:59), congestion is severe 92% of the time - 3.7 times more likely than for a random hour."
+Day=Weekday AND Temp=Mild AND Time=Morning (6-9),Congestion=Severe,0.0348,0.9057,3.6235,1412,"On a weekday when it is mild in the morning (06:00-09:59), congestion is severe 91% of the time - 3.6 times more likely than for a random hour."
+Day=Weekday AND Time=Morning (6-9) AND Weather=Low visibility,Congestion=Severe,0.0173,0.8854,3.5422,703,"On a weekday in the morning (06:00-09:59) in low visibility weather, congestion is severe 89% of the time - 3.5 times more likely than for a random hour."
+Day=Weekday AND Time=Morning (6-9) AND Weather=Wet,Congestion=Severe,0.0138,0.8776,3.5108,559,"On a weekday in the morning (06:00-09:59) in wet weather, congestion is severe 88% of the time - 3.5 times more likely than for a random hour."
+Day=Weekday AND Time=Morning (6-9) AND Weather=Clear,Congestion=Severe,0.0284,0.8656,3.4631,1153,"On a weekday in the morning (06:00-09:59) in clear weather, congestion is severe 87% of the time - 3.5 times more likely than for a random hour."

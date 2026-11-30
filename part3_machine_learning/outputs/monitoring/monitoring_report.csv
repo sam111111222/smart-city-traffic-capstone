@@ -1,0 +1,12 @@
+batch,scenario,rows,mae,baseline_mae,mae_ratio,psi_temp_c,psi_clouds_all,psi_traffic_volume,status,details
+2018-01,Live data,742,303.8,218.4,1.39,0.043,1.327,0.018,ALERT,prediction error 1.39x baseline
+2018-02,Live data,672,245.7,218.4,1.13,0.13,0.493,0.01,PASS,All checks within thresholds
+2018-03,Live data,733,219.6,218.4,1.01,0.535,0.026,0.029,ALERT,temp_c drift (PSI 0.53)
+2018-04,Live data,720,314.2,218.4,1.44,0.578,0.2,0.023,ALERT,prediction error 1.44x baseline; temp_c drift (PSI 0.58)
+2018-05,Live data,743,178.6,218.4,0.82,0.536,0.166,0.006,ALERT,temp_c drift (PSI 0.54)
+2018-06,Live data,719,157.7,218.4,0.72,0.259,1.861,0.003,ALERT,temp_c drift (PSI 0.26)
+2018-07,Live data,744,199.8,218.4,0.91,0.022,0.629,0.031,PASS,All checks within thresholds
+2018-08,Live data,740,169.3,218.4,0.78,0.142,1.314,0.032,PASS,All checks within thresholds
+2018-09,Live data,720,179.0,218.4,0.82,0.105,0.389,0.021,PASS,All checks within thresholds
+2018-09 (simulated),Sensor fault: temperature +15 C,720,193.4,218.4,0.89,4.792,0.389,0.021,ALERT,temp_c drift (PSI 4.79)
+2018-09 (simulated),Roadworks: traffic -35%,720,1164.4,218.4,5.33,0.105,0.389,2.743,ALERT,prediction error 5.33x baseline; traffic_volume drift (PSI 2.74)

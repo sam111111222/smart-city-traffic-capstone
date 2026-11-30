@@ -1,0 +1,22 @@
+2026-11-30 19:49:39 | INFO     | run_all | === Part 3 pipeline started (steps: monitoring) ===
+2026-11-30 19:49:40 | INFO     | data_prep | Loaded prepared dataset: 40575 rows, 49 columns
+2026-11-30 19:49:40 | INFO     | data_prep | Chronological split at 2018-01-01: train = 34042 rows (2012-10-02 to 2017-12-31), test = 6533 rows (2018-01-01 to 2018-09-30)
+2026-11-30 19:49:45 | INFO     | run_all | --- Task 6.4/6.5: monitoring and alerting ---
+2026-11-30 19:49:45 | INFO     | monitoring | Monitoring production model RandomForest v2 (baseline MAE 218)
+2026-11-30 19:49:45 | WARNING  | monitoring | MONITORING ALERT for batch 2018-01 (Live data): prediction error 1.39x baseline - requires investigation
+2026-11-30 19:49:45 | INFO     | monitoring | Monitoring PASS for batch 2018-02: MAE 246 (1.13x baseline), max alerting PSI 0.130
+2026-11-30 19:49:46 | WARNING  | monitoring | MONITORING ALERT for batch 2018-03 (Live data): temp_c drift (PSI 0.53) - requires investigation
+2026-11-30 19:49:46 | WARNING  | monitoring | MONITORING ALERT for batch 2018-04 (Live data): prediction error 1.44x baseline; temp_c drift (PSI 0.58) - requires investigation
+2026-11-30 19:49:46 | WARNING  | monitoring | MONITORING ALERT for batch 2018-05 (Live data): temp_c drift (PSI 0.54) - requires investigation
+2026-11-30 19:49:46 | WARNING  | monitoring | MONITORING ALERT for batch 2018-06 (Live data): temp_c drift (PSI 0.26) - requires investigation
+2026-11-30 19:49:46 | INFO     | monitoring | Monitoring PASS for batch 2018-07: MAE 200 (0.91x baseline), max alerting PSI 0.031
+2026-11-30 19:49:46 | INFO     | monitoring | Monitoring PASS for batch 2018-08: MAE 169 (0.78x baseline), max alerting PSI 0.142
+2026-11-30 19:49:46 | INFO     | monitoring | Monitoring PASS for batch 2018-09: MAE 179 (0.82x baseline), max alerting PSI 0.105
+2026-11-30 19:49:46 | WARNING  | monitoring | MONITORING ALERT for batch 2018-09 (simulated) (Sensor fault: temperature +15 C): temp_c drift (PSI 4.79) - requires investigation
+2026-11-30 19:49:46 | WARNING  | monitoring | MONITORING ALERT for batch 2018-09 (simulated) (Roadworks: traffic -35%): prediction error 5.33x baseline; traffic_volume drift (PSI 2.74) - requires investigation
+2026-11-30 19:49:46 | INFO     | monitoring | Saved monitoring report: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\capstone_part3\outputs\monitoring\monitoring_report.csv
+2026-11-30 19:49:46 | INFO     | monitoring | Saved monitoring dashboard: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\capstone_part3\outputs\monitoring\monitoring_dashboard.html
+2026-11-30 19:49:47 | INFO     | monitoring | Saved figure: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\capstone_part3\outputs\figures\task6_monitoring.png
+2026-11-30 19:49:47 | INFO     | monitoring | Monitoring summary: 5 of 9 live batches raised an ALERT; 2 of 2 simulated incidents were detected
+2026-11-30 19:49:50 | INFO     | tracking | MLflow run logged: experiment='model_monitoring', run='monthly_drift_check', id=c3154502b9b745159dc826505b9379a9
+2026-11-30 19:49:50 | INFO     | run_all | === Part 3 pipeline finished successfully. Log: C:\Users\User\Desktop\NUS DATA SCIENCE\Capstone\capstone_part3\logs\run_all.log ===

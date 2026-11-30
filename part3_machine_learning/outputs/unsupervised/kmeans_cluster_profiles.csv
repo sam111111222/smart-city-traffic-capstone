@@ -1,0 +1,7 @@
+cluster,hours,share_of_hours_pct,typical_hour,avg_volume,pct_weekend,avg_weather_severity,pct_severe_weather,pct_congested,cluster_name
+0,9671.0,23.8,1.1,1185.0,0.0,0.3,0.0,0.0,"Night weekday, light traffic"
+4,5362.0,13.2,2.8,1186.9,100.0,0.5,5.2,0.0,"Night weekend, light traffic"
+1,5774.0,14.2,14.9,3908.8,100.0,0.3,0.0,0.7,"Midday weekend, moderate traffic"
+2,5204.0,12.8,13.6,3956.6,8.8,2.5,47.5,20.4,"Midday weekday, moderate traffic, adverse weather"
+5,7914.0,19.5,16.6,4819.0,0.0,0.1,0.0,34.5,"Afternoon weekday, busy traffic"
+3,6650.0,16.4,9.0,5172.4,0.0,0.2,0.0,34.2,"Morning weekday, busy traffic"

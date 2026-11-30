@@ -1,0 +1,40 @@
+{
+  "regression": [
+    {
+      "model": "LinearRegression",
+      "MAE": 537.926,
+      "RMSE": 695.876,
+      "R2": 0.876
+    },
+    {
+      "model": "RandomForest",
+      "MAE": 218.398,
+      "RMSE": 374.446,
+      "R2": 0.964
+    },
+    {
+      "model": "HistGradientBoosting",
+      "MAE": 222.402,
+      "RMSE": 372.034,
+      "R2": 0.964
+    }
+  ],
+  "classification": [
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.974,
+      "precision": 0.763,
+      "recall": 0.993,
+      "f1": 0.863,
+      "roc_auc": 0.996
+    },
+    {
+      "model": "RandomForest",
+      "accuracy": 0.984,
+      "precision": 0.84,
+      "recall": 0.994,
+      "f1": 0.911,
+      "roc_auc": 0.997
+    }
+  ]
+}

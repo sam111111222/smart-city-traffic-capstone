@@ -1,0 +1,9 @@
+2026-11-28 14:49:12 | INFO     | traffic_cli | Command invoked: compare, arguments: {}
+2026-11-28 14:49:12 | INFO     | traffic_cli | Loaded processed data: 40575 rows, 46 columns
+2026-11-28 14:49:12 | INFO     | traffic_cli | Command 'compare' completed successfully
+2026-11-28 14:51:39 | INFO     | traffic_cli | Command invoked: lookup, arguments: {'datetime': '2017-05-01 08:00'}
+2026-11-28 14:51:40 | INFO     | traffic_cli | Loaded processed data: 40575 rows, 46 columns
+2026-11-28 14:51:40 | INFO     | traffic_cli | Command 'lookup' completed successfully
+2026-11-28 14:52:54 | INFO     | traffic_cli | Command invoked: peak, arguments: {'day_type': 'weekday', 'top': 5}
+2026-11-28 14:52:54 | INFO     | traffic_cli | Loaded processed data: 40575 rows, 46 columns
+2026-11-28 14:52:54 | INFO     | traffic_cli | Command 'peak' completed successfully

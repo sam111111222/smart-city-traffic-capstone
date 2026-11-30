@@ -1,0 +1,4 @@
+model,MAE,RMSE,R2
+LinearRegression,537.926,695.876,0.876
+RandomForest,218.398,374.446,0.964
+HistGradientBoosting,222.402,372.034,0.964

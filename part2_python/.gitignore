@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated data (re-create by running pipeline.py)
+data/processed/
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

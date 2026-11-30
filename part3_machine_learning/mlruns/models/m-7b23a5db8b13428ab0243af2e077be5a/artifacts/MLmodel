@@ -1,0 +1,23 @@
+artifact_path: file:///C:/Users/User/Desktop/NUS%20DATA%20SCIENCE/Capstone/capstone_part3/mlruns/models/m-7b23a5db8b13428ab0243af2e077be5a/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-7b23a5db8b13428ab0243af2e077be5a
+model_size_bytes: 2678
+model_uuid: m-7b23a5db8b13428ab0243af2e077be5a
+prompts: null
+run_id: fada0461938149c381b79f1e55ba4155
+utc_time_created: '2026-11-30 05:03:37.295434'
